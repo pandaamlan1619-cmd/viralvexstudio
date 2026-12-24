@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViralVexStudio | Creativity That Creates Impact</title>
+<meta name="description" content="ViralVexStudio offers professional video editing, website making, thumbnail editing and photo editing services.">
+<meta name="theme-color" content="#080510">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+:root {
+  --bg:#080510;
+  --panel:#120d20;
+  --purple:#a855f7;
+  --pink:#ec4899;
+  --text:#f8f5ff;
+  --muted:#aaa1bd;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+a { color:inherit; text-decoration:none; }
+button,input,select,textarea { font:inherit; }
+header {
+  position:fixed; top:0; width:100%; z-index:10;
+  background:rgba(8,5,16,.85);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff12;
+}
+.nav {
+  max-width:1150px; margin:auto; padding:16px 22px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo { font-size:21px; font-weight:900; }
+.logo span { color:var(--purple); }
+nav { display:flex; gap:23px; align-items:center; }
+nav a { color:#d5cce5; font-size:14px; }
+nav a:hover { color:#d69aff; }
+.sound-btn {
+  border:1px solid #9b5de5; background:#1b1030;
+  color:white; border-radius:25px; padding:8px 13px;
+  cursor:pointer; font-size:12px;
+}
+.menu-btn { display:none; background:none; border:0; color:white; font-size:25px; }
+.hero {
+  min-height:100vh; display:flex; align-items:center;
+  justify-content:center; text-align:center; padding:130px 20px 80px;
+  position:relative; overflow:hidden;
+  background:
+  radial-gradient(ellipse at 20% 30%,#6924a733,transparent 42%),
+  radial-gradient(ellipse at 80% 70%,#d52d9a22,transparent 40%);
+}
+.hero:before,.hero:after {
+  content:""; position:absolute; width:260px; height:260px;
+  border-radius:50%; filter:blur(90px); opacity:.35;
+  background:#9b35ff; animation:float 8s infinite alternate;
+}
+.hero:before { top:15%; left:-100px; }
+.hero:after { bottom:5%; right:-100px; background:#ed369e; animation-delay:2s; }
+@keyframes float { to { transform:translate(100px,60px) scale(1.3); } }
+.hero-content { position:relative; z-index:1; max-width:850px; }
+.tag {
+  display:inline-block; border:1px solid #a855f766;
+  background:#a855f71a; padding:8px 17px;
+  border-radius:30px; color:#d7aaff; font-size:13px;
+  margin-bottom:25px;
+}
+h1 { font-size:clamp(40px,8vw,78px); line-height:1.08; font-weight:900; }
+.gradient {
+  background:linear-gradient(90deg,#c084fc,#ec4899);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p { color:var(--muted); max-width:620px; margin:22px auto 30px; }
+.btn {
+  display:inline-block; border:0; cursor:pointer;
+  padding:13px 23px; border-radius:30px; font-weight:bold;
+  background:linear-gradient(100deg,#9333ea,#db2777);
+  color:white; box-shadow:0 0 25px #a855f744;
+  transition:.25s;
+}
+.btn:hover { transform:translateY(-4px); box-shadow:0 0 35px #a855f777; }
+.btn.secondary { background:transparent; border:1px solid #a855f7; margin-left:9px; }
+section { padding:90px 20px; scroll-margin-top:75px; }
+.container { max-width:1100px; margin:auto; }
+.section-head { text-align:center; margin-bottom:42px; }
+.section-head h2 { font-size:clamp(29px,5vw,43px); }
+.section-head p { color:var(--muted); margin-top:8px; }
+.grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+}
+.service-card,.panel {
+  background:linear-gradient(145deg,#171025,#100b1b);
+  border:1px solid #ffffff12; border-radius:18px;
+  padding:25px; transition:.3s;
+}
+.service-card:hover {
+  transform:translateY(-8px); border-color:#a855f788;
+  box-shadow:0 15px 40px #8b35c522;
+}
+.service-icon { font-size:30px; margin-bottom:13px; }
+.service-card h3 { font-size:18px; margin-bottom:7px; }
+.service-card p { color:var(--muted); font-size:13px; }
+.price { color:#d69aff; font-size:23px; font-weight:800; margin-top:16px; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:center; }
+.about-art {
+  min-height:300px; border-radius:22px; display:grid; place-items:center;
+  background:radial-gradient(circle at center,#7628a955,#1b102b 65%);
+  border:1px solid #a855f744; font-size:65px;
+}
+.about-copy p { color:var(--muted); margin:15px 0; }
+.portfolio-box { text-align:center; padding:45px 20px; }
+.portfolio-box p { color:var(--muted); margin:12px auto 23px; }
+.form-wrap { max-width:720px; margin:auto; }
+form { display:grid; gap:15px; }
+.field { display:grid; gap:7px; }
+label { font-size:13px; color:#ddd2ed; }
+input,select,textarea {
+  width:100%; padding:13px 14px; border-radius:10px;
+  border:1px solid #ffffff20; outline:none;
+  background:#0b0813; color:white;
+}
+input:focus,select:focus,textarea:focus { border-color:#a855f7; }
+textarea { min-height:120px; resize:vertical; }
+.consent { display:flex; align-items:flex-start; gap:9px; color:var(--muted); font-size:12px; }
+.consent input { width:auto; margin-top:4px; }
+#status { min-height:24px; font-size:14px; color:#d6a8ff; }
+.contact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.contact-item { text-align:center; padding:23px; }
+.contact-item p { color:var(--muted); font-size:13px; margin-top:6px; overflow-wrap:anywhere; }
+footer { border-top:1px solid #ffffff12; padding:28px 20px; text-align:center; color:var(--muted); font-size:13px; }
+footer strong { color:#d69aff; }
+.reveal { opacity:0; transform:translateY(25px); transition:opacity .7s,transform .7s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+@media(max-width:800px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  nav {
+    display:none; position:absolute; top:65px; left:0; width:100%;
+    background:#100b1c; padding:22px; flex-direction:column;
+    border-bottom:1px solid #ffffff18;
+  }
+  nav.open { display:flex; }
+  .menu-btn { display:block; }
+}
+@media(max-width:480px) {
+  .grid { grid-template-columns:1fr; }
+  .btn.secondary { margin:10px 0 0; }
+  .nav { padding:13px 16px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#home">ViralVex<span>Studio</span></a>
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#request">Request Project</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="sound-btn" id="soundBtn" type="button">Sound: OFF</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="tag">CREATIVE DIGITAL STUDIO</div>
+    <h1>Creativity That<br><span class="gradient">Creates Impact.</span></h1>
+    <p>We turn creative ideas into powerful digital experiences. From engaging video edits to professional websites, let's create something remarkable.</p>
+    <a href="#request" class="btn">Start Your Project ↗️</a>
+    <a href="#services" class="btn secondary">Explore Services</a>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Our <span class="gradient">Services</span></h2>
+      <p>Creative solutions for your digital growth.</p>
+    </div>
+    <div class="grid">
+      <article class="service-card reveal">
+        <div class="service-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>Engaging edits for social media and creative projects.</p>
+        <div class="price">₹2,000</div>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">💻</div>
+        <h3>Website Making</h3>
+        <p>Modern and responsive websites for your brand.</p>
+        <div class="price">₹2,000</div>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">🖼️</div>
+        <h3>Thumbnail Editing</h3>
+        <p>Eye-catching thumbnails for your videos.</p>
+        <div class="price">₹500</div>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon">📸</div>
+        <h3>Photo Editing</h3>
+        <p>Creative photo edits with a polished finish.</p>
+        <div class="price">₹500</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-art reveal">✦</div>
+    <div class="about-copy reveal">
+      <h2>About <span class="gradient">ViralVexStudio</span></h2>
+      <p>ViralVexStudio is a creative digital studio focused on video editing, website creation, thumbnails and photo editing.</p>
+      <p>Our goal is to help ideas become clear, creative and memorable digital experiences.</p>
+      <a class="btn" href="#request">Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Our <span class="gradient">Portfolio</span></h2>
+      <p>Explore our creative updates and work on Instagram.</p>
+    </div>
+    <div class="panel portfolio-box reveal">
+      <div style="font-size:45px">✦</div>
+      <h3>Discover ViralVexStudio</h3>
+      <p>Visit our Instagram profile to see our latest creative content and updates.</p>
+      <a class="btn" href="https://instagram.com/viralvexstudio" target="_blank" rel="noopener">Visit Instagram ↗️</a>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Request a <span class="gradient">Project</span></h2>
+      <p>Tell us about your idea. We'll review your request within 24 hours.</p>
+    </div>
+    <div class="panel form-wrap reveal">
+      <form id="clientForm">
+        <div class="field">
+          <label for="name">Your Name *</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="email">Your Email *</label>
+          <input id="email" name="email" type="email" placeholder="Enter your email address" required maxlength="150">
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="tel" placeholder="Enter your phone number" required maxlength="20">
+        </div>
+        <div class="field">
+          <label for="service">Select Service *</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+            <option>Video Editing - ₹2,000</option>
+            <option>Website Making - ₹2,000</option>
+            <option>Thumbnail Editing - ₹500</option>
+            <option>Photo Editing - ₹500</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Project Details *</label>
+          <textarea id="message" name="message" placeholder="Describe what you need..." required maxlength="3000"></textarea>
+        </div>
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          <span>I agree to share these details with ViralVexStudio so the team can respond to my project request.</span>
+        </label>
+        <button class="btn" id="submitBtn" type="submit">Submit Project Request ↗️</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Get In <span class="gradient">Touch</span></h2>
+      <p>Have a project idea? Contact our studio.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="panel contact-item reveal" href="https://wa.me/919937660909" target="_blank" rel="noopener">
+        <div style="font-size:27px">💬</div>
+        <h3>Message us</h3>
+        <p>9937660909</p>
+      </a>
+      <a class="panel contact-item reveal" href="mailto:pandaamlan1619@gmail.com">
+        <div style="font-size:27px">✉️</div>
+        <h3>Email</h3>
+        <p>pandaamlan1619@gmail.com</p>
+      </a>
+      <a class="panel contact-item reveal" href="https://instagram.com/viralvexstudio" target="_blank" rel="noopener">
+        <div style="font-size:27px">📷</div>
+        <h3>Instagram</h3>
+        <p>@viralvexstudio</p>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> <strong>ViralVexStudio</strong>. All rights reserved.</p>
+  <p>Creativity That Creates Impact.</p>
+</footer>
+
+<script>
+/* EMAILJS CONFIGURATION */
+const PUBLIC_KEY = "VDmNeFHBtRAqSbbbZ";
+const SERVICE_ID = "service_2c51k95";
+const ADMIN_TEMPLATE_ID = "template_ritge6b";
+const CLIENT_TEMPLATE_ID = "ViralVexStudio-m5w3kpc";
+
+emailjs.init({ publicKey: PUBLIC_KEY });
+
+/* MOBILE MENU */
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navigation.classList.remove("open"));
+});
+
+/* REVEAL ANIMATIONS */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* FOOTER YEAR */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* OPTIONAL SOUND: OFF UNTIL USER ENABLES IT */
+let soundEnabled = false;
+let audioContext = null;
+
+document.getElementById("soundBtn").addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundBtn").textContent =
+    soundEnabled ? "Sound: ON" : "Sound: OFF";
+
+  if (soundEnabled && !audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) audioContext = new AudioCtx();
+  }
+});
+
+function playClickSound() {
+  if (!soundEnabled || !audioContext) return;
+  if (audioContext.state === "suspended") audioContext.resume();
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.frequency.value = 520;
+  gain.gain.setValueAtTime(0.035, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.08);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.08);
+}
+
+document.querySelectorAll(".btn, nav a, .sound-btn").forEach(el => {
+  el.addEventListener("click", playClickSound);
+});
+
+/* PROJECT REQUEST EMAILS */
+const form = document.getElementById("clientForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusText = document.getElementById("status");
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  if (!document.getElementById("consent").checked) {
+    statusText.textContent = "Please accept the consent checkbox.";
+    return;
+  }
+
+  const details = {
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    service: document.getElementById("service").value,
+    message: document.getElementById("message").value.trim()
+  };
+
+  if (!details.name || !details.email || !details.phone ||
+      !details.service || !details.message) {
+    statusText.textContent = "Please complete all fields.";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+  statusText.textContent = "";
+
+  let adminSent = false;
+
+  try {
+    await emailjs.send(SERVICE_ID, ADMIN_TEMPLATE_ID, details);
+    adminSent = true;
+
+    await emailjs.send(SERVICE_ID, CLIENT_TEMPLATE_ID, details);
+
+    statusText.textContent =
+      "Success! Your project request has been received. Please check your email for confirmation.";
+    form.reset();
+
+  } catch (error) {
+    console.error("EmailJS error:", error);
+
+    statusText.textContent = adminSent
+      ? "Your request reached our studio, but the confirmation email could not be sent. Please contact us directly."
+      : "Unable to send your request. Please try again later or contact us directly.";
+
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Project Request ↗️";
+  }
+});
+</script>
+</body>
+</html>
